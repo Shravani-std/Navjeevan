@@ -1,0 +1,35 @@
+Where to get each value
+1. SMTP_HOST=smtp.hostinger.com
+Fixed value, don't change this — it's Hostinger's standard SMTP server address for all domains hosted there.
+
+2. SMTP_PORT=465
+Fixed value too. Hostinger supports:
+465 (SSL) ✅ recommended, matches your secure: true code
+587 (TLS) — alternative if 465 gets blocked by your host
+
+
+
+3. SMTP_USER=info@yourdomain.com
+This is an email account you create yourself:
+Log into Hostinger hPanel
+Go to Emails → Email Accounts
+Click Create Email Account
+Enter something like info@yourdomain.com (replace yourdomain.com with your actual domain, e.g. navjeevandairyfarm.com)
+Set a password
+Click Create
+
+That email address is your SMTP_USER.
+4. SMTP_PASS=your_email_password
+The password you just set in step above when creating that email account
+⚠️ Not your Hostinger hPanel login password — it's the specific email account's password
+
+5. ADMIN_EMAIL=info@yourdomain.com
+Usually the same email as SMTP_USER, since you're sending the notification to yourself
+Can be a different Hostinger-created email if you want submissions going to a different inbox
+
+Final example (with a real-looking domain)
+dotenvSMTP_HOST=smtp.hostinger.com
+SMTP_PORT=465
+SMTP_USER=info@navjeevandairyfarm.com
+SMTP_PASS=Xk9#mP2qLz
+ADMIN_EMAIL=info@navjeevandairyfarm.com

@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+/* New (v4 syntax) */
+@import "tailwindcss";
+
+:root {
+  /* ---- Color tokens ---- */
+  --color-cream: #fdf8ef;
+  --color-cream-deep: #f6ecd9;
+  --color-royal: #1a365d;
+  --color-royal-light: #2c4f80;
+  --color-royal-dark: #0f2440;
+  --color-ghee: #d4a017;
+  --color-ghee-light: #e8c35c;
+  --color-leaf: #2f855a;
+  --color-leaf-dark: #1f5c3e;
+  --color-terracotta: #c2542d;
+  --color-ink: #1f2937;
+  --color-ink-soft: #4b5563;
+
+  /* ---- Fonts ---- */
+  --font-display: "Fraunces", "Noto Sans Devanagari", serif;
+  --font-body: "Inter", "Noto Sans Devanagari", sans-serif;
+  --font-mr: "Noto Sans Devanagari", sans-serif;
+
+  /* ---- Easing ---- */
+  --ease-pour: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-ghee-light);
+  color: var(--color-royal-dark);
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-ghee);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mr { font-family: var(--font-mr); }
+
+/* Marathi devanagari eyebrow styling */
+.mr-tag {
+  font-family: var(--font-mr);
+  letter-spacing: 0.01em;
+}
+
+/* Milk pour wave divider utility */
+.wave-divider {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar (subtle, brand-tinted) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-royal-light);
+  border-radius: 8px;
+}
