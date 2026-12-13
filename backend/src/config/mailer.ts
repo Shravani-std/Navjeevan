@@ -1,7 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 // Reads SMTP credentials from environment variables (see .env.example).
 // Works with Gmail (use an App Password, not your regular password) or
-// any other SMTP provider — just change SMTP_HOST/SMTP_PORT accordingly.
+// any other SMTP provider   just change SMTP_HOST/SMTP_PORT accordingly.
 const transporter: Transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || "smtp.gmail.com",
   port: Number(process.env.SMTP_PORT) || 587,
@@ -32,12 +32,12 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
     to: receiver,
     replyTo: email,
     subject: `New enquiry from ${name}`,
-    text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "—"}\n\nMessage:\n${message}`,
+    text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || " "}\n\nMessage:\n${message}`,
     html: `
       <h2>New enquiry from Navjeevan Dairy website</h2>
       <p><strong>Name:</strong> ${name}</p>
       <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone || "—"}</p>
+      <p><strong>Phone:</strong> ${phone || " "}</p>
       <p><strong>Message:</strong></p>
       <p>${message.replace(/\n/g, "<br/>")}</p>
     `,

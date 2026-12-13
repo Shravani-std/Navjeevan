@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ImageOff } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
+import { useSiteContent } from "../data/useSiteContent";
+import { assetUrl } from "../data/config";
 
 import PlantExtImg_1 from "../data/PlantExterior1.jpeg";
 import PlantExtImg_2 from "../data/PlantExterior2.jpeg";
@@ -65,10 +67,23 @@ const GALLERY: Record<string, GalleryImage[]> = {
 const CATEGORIES = Object.keys(GALLERY);
 
 export default function Gallery() {
+  const content = useSiteContent();
+
+  // built-in photos + photos uploaded in the admin panel (Website Content > Gallery)
+  const gallery = useMemo(() => {
+    const merged: Record<string, GalleryImage[]> = {};
+    for (const [key, list] of Object.entries(GALLERY)) merged[key] = [...list];
+    for (const item of content.gallery ?? []) {
+      (merged[item.label] ??= []).push({ src: assetUrl(item.image), alt: item.label });
+    }
+    return merged;
+  }, [content.gallery]);
+  const categories = Object.keys(gallery);
+
   const [active, setActive] = useState<string>(CATEGORIES[0]);
   const [brokenSrcs, setBrokenSrcs] = useState<Set<string>>(new Set());
 
-  const images = GALLERY[active] ?? [];
+  const images = gallery[active] ?? [];
 
   return (
     <>
@@ -88,7 +103,7 @@ export default function Gallery() {
         <SectionHeading eyebrow="Browse" title="Photo categories" />
 
         <div className="mt-10 flex flex-wrap justify-center gap-3" role="tablist" aria-label="Gallery categories">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               role="tab"
@@ -102,7 +117,7 @@ export default function Gallery() {
               }
             >
               {cat}
-              <span className="ml-1.5 text-xs opacity-60">({GALLERY[cat].length})</span>
+              <span className="ml-1.5 text-xs opacity-60">({gallery[cat].length})</span>
             </button>
           ))}
         </div>

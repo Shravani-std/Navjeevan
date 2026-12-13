@@ -18,7 +18,7 @@ export default function Quality() {
             Quality &amp; Certifications
           </h1>
           <p className="text-white/75 mt-4 max-w-xl leading-relaxed">
-            Purity isn't a claim — it's a process we repeat, batch after batch, day after day.
+            Purity isn't a claim   it's a process we repeat, batch after batch, day after day.
           </p>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function Quality() {
             <p className="mt-4 text-ink-soft leading-relaxed">
               Every batch of milk passes through our in-house laboratory before it's cleared
               for processing. Fat content, adulteration checks, microbial load, and freshness
-              are all verified — not occasionally, but on every single collection round.
+              are all verified   not occasionally, but on every single collection round.
             </p>
             <p className="mt-3 text-ink-soft leading-relaxed">
               This same discipline carries through to finished products, with periodic checks
@@ -163,7 +163,7 @@ export default function Quality() {
           <p className="text-white/75 mt-3 leading-relaxed text-sm">
             We adhere to FSSAI food safety guidelines, ISO 22000 food safety management
             standards, and HACCP hazard-control protocols across collection, processing, and
-            packaging — so every product meets the same standard, every time.
+            packaging   so every product meets the same standard, every time.
           </p>
         </div>
       </section>

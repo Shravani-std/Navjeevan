@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail } from "lucide-react";
 import Logo from "./Logo";
 import { site } from "../data/content";
+import { useContactInfo } from "../data/useSiteContent";
 
 const QUICK_LINKS = [
   { to: "/about", label: "About Us" },
@@ -9,6 +10,8 @@ const QUICK_LINKS = [
   { to: "/quality", label: "Quality & Certifications" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact Us" },
+  { to: "/login", label: "Customer Login" },
+  { to: "/admin/login", label: "Admin" },
 ];
 
 function FacebookIcon() {
@@ -30,6 +33,7 @@ function InstagramIcon() {
 }
 
 export default function Footer() {
+  const contact = useContactInfo();
   return (
     <footer style={{ backgroundColor: "var(--color-royal-dark)" }} className="text-white">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,18 +96,18 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-white/75">
             <li className="flex gap-2.5">
               <MapPin size={17} className="shrink-0 mt-0.5 text-[var(--color-ghee-light)]" />
-              <span>{site.address.join(" ")}</span>
+              <span>{contact.address.join(" ")}</span>
             </li>
             <li className="flex gap-2.5 items-center">
               <Phone size={16} className="shrink-0 text-[var(--color-ghee-light)]" />
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">
-                {site.phone}
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="hover:text-white">
+                {contact.phone}
               </a>
             </li>
             <li className="flex gap-2.5 items-center">
               <Mail size={16} className="shrink-0 text-[var(--color-ghee-light)]" />
-              <a href={`mailto:${site.email}`} className="hover:text-white break-all">
-                {site.email}
+              <a href={`mailto:${contact.email}`} className="hover:text-white break-all">
+                {contact.email}
               </a>
             </li>
           </ul>

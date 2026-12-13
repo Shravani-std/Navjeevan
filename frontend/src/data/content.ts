@@ -1,13 +1,29 @@
-import BasundiImg from "../data/Basundi.jpeg";
-import AmrakhandImg from "../data/Aamrakhand.jpeg";
+import BasundiImg from "../data/New folder/img_2.jpeg";
+import AmrakhandImg from "../data/New folder/img_6.jpeg";
 import DryfruitsShrikhandImg from "../data/DryfruitsShreekhand.jpeg";
-import GheeImg from "../data/PureBuffaloGhee.jpeg";
+import GheeImg from "../data/New folder/img_11.jpeg";
 import PremiumCowMilkImg from "../data/PremiumCowMilk.jpeg";
-import CurdImg from "../data/Curd.jpeg";
-import ButtermilkImg from "../data/Buttermilk.jpeg";
-import PannerImg from "../data/Panner.jpeg";
-import Product_3 from "../data/BuffaloMilk.jpeg";
-import Product_9 from "../data/Shrikhand.jpeg";
+import CurdImg from "../data/New folder/img_10.jpeg";
+import ButtermilkImg from "../data/ButterMilk.jpeg";
+import PannerImg from "../data/New folder/img_5.jpeg";
+import BuffaloMilkImg from "../data/BuffaloMilk.jpeg";
+import ShrikhandImg from "../data/New folder/img_8.jpeg";
+import JambhulShrikhandImg from "../data/New folder/img_9.jpeg";
+import LassiImg from "../data/New folder/img_12.jpeg";
+import AnjeerRabadiImg from "../data/New folder/img_4.jpeg";
+import MangoRabadiImg from "../data/New folder/img_3.jpeg";
+import CustardAppleRabadiImg from "../data/New folder/img_1.jpeg";
+
+export type ProductCategory =
+  | "Milk"
+  | "Ghee"
+  | "Curd & Shrikhand"
+  | "Buttermilk"
+  | "Paneer"
+  | "Lassi"
+  | "Rabadi"
+  | "Other";
+
 export interface Product {
   id: string;
   name: string;
@@ -16,8 +32,9 @@ export interface Product {
   blurb: string;
   icon: string;
   link?: string;
+  price?: number; // set for products managed in the admin panel
+  stock?: number;
 }
-
 
 export const site = {
   name: "Navjeevan Dairy Farm",
@@ -41,17 +58,8 @@ export const stats = [
   { value: "50,000+", label: "Farmers connected", labelMr: "संबद्ध शेतकरी" },
   { value: "2,00,000+ L", label: "Collected daily", labelMr: "दररोज संकलन" },
   { value: "15+", label: "Products crafted", labelMr: "उत्पादने" },
-  { value: "23+", label: "Years of trust", labelMr: "वर्षांचा विश्वास" },
+  { value: "24+", label: "Years of trust", labelMr: "वर्षांचा विश्वास" },
 ];
-
-export type ProductCategory =
-  | "Milk"
-  | "Ghee"
-  | "Curd & Shrikhand"
-  | "Buttermilk"
-  | "Paneer"
-  | "Other";
-
 
 export const products: Product[] = [
   {
@@ -70,7 +78,7 @@ export const products: Product[] = [
     pack: "500ml / 1 Litre",
     blurb: "Rich and creamy buffalo milk, prized for its higher fat content and taste.",
     icon: "Milk",
-    link: Product_3,
+    link: BuffaloMilkImg,
   },
   {
     id: "buffalo-ghee",
@@ -78,15 +86,6 @@ export const products: Product[] = [
     category: "Ghee",
     pack: "1 Kg Tin / Jar",
     blurb: "Slow-simmered, hand-finished ghee with deep aroma and a long shelf life.",
-    icon: "Droplet",
-    link: GheeImg,
-  },
-  {
-    id: "cow-ghee",
-    name: "Cow Ghee",
-    category: "Ghee",
-    pack: "500g / 1 Kg",
-    blurb: "Golden, granular cow ghee made the traditional bilona way.",
     icon: "Droplet",
     link: GheeImg,
   },
@@ -109,53 +108,96 @@ export const products: Product[] = [
     link: CurdImg,
   },
   {
+    id: "jambhul-shrikhand",
+    name: "Jambhul Shrikhand",
+    category: "Curd & Shrikhand",
+    pack: "200g / 500g / 1 Kg",
+    blurb: "Creamy shrikhand blended with the sweet-tart flavour of jambhul (java plum).",
+    icon: "Sparkles",
+    link: JambhulShrikhandImg,
+  },
+  {
     id: "shrikhand",
     name: "Shrikhand",
     category: "Curd & Shrikhand",
     pack: "200g / 500g",
-    blurb: "A festive Maharashtrian classic — hung curd sweetened and lightly spiced.",
+    blurb: "A festive Maharashtrian classic: hung curd sweetened and lightly spiced.",
     icon: "Sparkles",
-    link: Product_9,
-},
-{
-  id: "amrakhand",
-  name: "Amrakhand",
-  category: "Curd & Shrikhand",
-  pack: "200g / 500g",
-  blurb: "Sweet mango pulp folded into hung curd — a summer favourite in every Maharashtrian home.",
-  icon: "Sparkles",
-  link: AmrakhandImg,
-},
-{
-  id: "dryfruitsShreekhand",
-  name: "Dryfruits Shreekhand",
-  category: "Curd & Shrikhand",
-  pack: "200g / 500g",
-  blurb: "Classic shrikhand generously loaded with cashews, almonds, pistachios and saffron.",
-  icon: "Sparkles",
-  link: DryfruitsShrikhandImg,
-},
-{
-  id: "basundi",
-  name: "Basundi",
-  category: "Other",
-  pack: "250g / 500g",
-  blurb: "Slow-reduced sweetened milk, thick and aromatic — a traditional delicacy.",
-  icon: "Soup",
-  link: BasundiImg,
-},
-
-
+    link: ShrikhandImg,
+  },
+  {
+    id: "amrakhand",
+    name: "Amrakhand",
+    category: "Curd & Shrikhand",
+    pack: "200g / 500g",
+    blurb: "Sweet mango pulp folded into hung curd, a summer favourite in every Maharashtrian home.",
+    icon: "Sparkles",
+    link: AmrakhandImg,
+  },
+  {
+    id: "dryfruits-shrikhand",
+    name: "Dryfruits Shrikhand",
+    category: "Curd & Shrikhand",
+    pack: "200g / 500g",
+    blurb: "Classic shrikhand generously loaded with cashews, almonds, pistachios and saffron.",
+    icon: "Sparkles",
+    link: DryfruitsShrikhandImg,
+  },
+  {
+    id: "basundi",
+    name: "Basundi",
+    category: "Other",
+    pack: "250g / 500g",
+    blurb: "Slow-reduced sweetened milk, thick and aromatic, a traditional delicacy.",
+    icon: "Soup",
+    link: BasundiImg,
+  },
   {
     id: "buttermilk",
     name: "Buttermilk / Taak",
     category: "Buttermilk",
     pack: "200ml / 500ml",
-    blurb: "Light, tangy and refreshing — a daily companion for Maharashtrian meals.",
+    blurb: "Light, tangy and refreshing, a daily companion for Maharashtrian meals.",
     icon: "GlassWater",
     link: ButtermilkImg,
   },
-     
+  {
+    id: "lassi",
+    name: "Lassi",
+    category: "Lassi",
+    pack: "200ml / 500ml",
+    blurb: "Creamy, refreshing yogurt-based drink, a perfect accompaniment to any meal.",
+    icon: "GlassWater",
+    link: LassiImg,
+  },
+
+  {
+    id: "anjeer-rabadi",
+    name: "Anjeer Rabadi",
+    category: "Rabadi",
+    pack: "200ml / 500ml",
+    blurb: "Thick, creamy rabadi made from slow-reduced milk and rich anjeer (fig).",
+    icon: "GlassWater",
+    link: AnjeerRabadiImg,
+  },
+  {
+    id: "mango-rabadi",
+    name: "Mango Rabadi",
+    category: "Rabadi",
+    pack: "200ml / 500ml",
+    blurb: "Thick, creamy rabadi made from slow-reduced milk and ripe mango.",
+    icon: "GlassWater",
+    link: MangoRabadiImg,
+  },
+  {
+    id: "custard-apple-rabadi",
+    name: "Custard Apple Rabadi",
+    category: "Rabadi",
+    pack: "200ml / 500ml",
+    blurb: "Thick, creamy rabadi made from slow-reduced milk and custard apple.",
+    icon: "GlassWater",
+    link: CustardAppleRabadiImg,
+  },
 ];
 
 export const productFilters: ("All Products" | ProductCategory)[] = [
@@ -164,6 +206,8 @@ export const productFilters: ("All Products" | ProductCategory)[] = [
   "Ghee",
   "Curd & Shrikhand",
   "Buttermilk",
+  "Lassi",
+  "Rabadi",
   "Paneer",
   "Other",
 ];

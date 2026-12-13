@@ -1,15 +1,31 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { MapPin, Phone, Mail, Send, CheckCircle2, Loader2 } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import { site } from "../data/content";
+import { useContactInfo } from "../data/useSiteContent";
+import { useUserAuth } from "../user/UserAuth";
+import { getUserToken } from "../user/api";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 export default function Contact() {
+  const contact = useContactInfo();
+  const { user } = useUserAuth();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // logged-in users get their details pre-filled
+  useEffect(() => {
+    if (!user) return;
+    setForm((f) => ({
+      name: f.name || user.name,
+      email: f.email || user.email,
+      phone: f.phone || user.mobile,
+      message: f.message,
+    }));
+  }, [user]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -19,7 +35,10 @@ export default function Contact() {
     try {
       const res = await fetch(`${API_BASE_URL}/api/contact`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(getUserToken() ? { Authorization: `Bearer ${getUserToken()}` } : {}),
+        },
         body: JSON.stringify(form),
       });
 
@@ -69,7 +88,7 @@ export default function Contact() {
                   <div>
                     <p className="text-sm font-semibold text-[var(--color-royal)]">Address</p>
                     <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                      {site.address.map((line, index) => (
+                      {contact.address.map((line, index) => (
                         <span key={index}>
                           {line}
                           <br />
@@ -85,8 +104,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-[var(--color-royal)]">Phone</p>
-                    <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="mt-1 block text-sm text-ink-soft transition-colors hover:text-[var(--color-royal)]">
-                      {site.phone}
+                    <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="mt-1 block text-sm text-ink-soft transition-colors hover:text-[var(--color-royal)]">
+                      {contact.phone}
                     </a>
                   </div>
                 </div>
@@ -97,8 +116,8 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-[var(--color-royal)]">Email</p>
-                    <a href={`mailto:${site.email}`} className="mt-1 block break-all text-sm text-ink-soft transition-colors hover:text-[var(--color-royal)]">
-                      {site.email}
+                    <a href={`mailto:${contact.email}`} className="mt-1 block break-all text-sm text-ink-soft transition-colors hover:text-[var(--color-royal)]">
+                      {contact.email}
                     </a>
                   </div>
                 </div>
@@ -109,7 +128,7 @@ export default function Contact() {
               <div className="overflow-hidden rounded-[1.25rem] border border-royal/10">
                 <iframe
                   title="Navjeevan Dairy Farm location"
-                  src={`https://www.google.com/maps?q=${encodeURIComponent(site.address.join(" "))}&output=embed`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(contact.address.join(" "))}&output=embed`}
                   width="100%"
                   height="260"
                   style={{ border: 0 }}

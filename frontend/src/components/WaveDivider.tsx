@@ -5,7 +5,7 @@ interface WaveDividerProps {
 }
 
 /**
- * A soft "milk pour" wave — the page's structural signature.
+ * A soft "milk pour" wave   the page's structural signature.
  * Used between sections in place of hard lines, echoing milk
  * settling into a vessel.
  */

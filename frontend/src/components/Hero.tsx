@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import StatCounter from "./StatCounter";
 import { stats } from "../data/content";
+import { useSiteContent } from "../data/useSiteContent";
 
 export default function Hero() {
+  const { homepage } = useSiteContent();
   const [poured, setPoured] = useState(false);
 
   useEffect(() => {
@@ -32,18 +34,34 @@ export default function Hero() {
           <p className="font-mr text-[var(--color-ghee-light)] text-base sm:text-lg mb-4 leading-relaxed max-w-md">
             ताजे, शुद्ध आणि सकस दुग्धजन्य पदार्थ
           </p>
-          <h1 className="font-display text-white text-[2.6rem] sm:text-6xl lg:text-[3.6rem] font-semibold leading-[1.06] tracking-tight">
+          {homepage?.heroTitle?.trim() ? (
+            <h1 className="font-display text-white text-[2.6rem] sm:text-6xl lg:text-[3.6rem] font-semibold leading-[1.06] tracking-tight">
+              {homepage.heroTitle.split("\n").map((line, i, arr) =>
+                i === arr.length - 1 ? (
+                  <span key={i} style={{ color: "var(--color-ghee-light)" }}>{line}</span>
+                ) : (
+                  <span key={i}>{line}<br /></span>
+                )
+              )}
+            </h1>
+          ) : (
+            <h1 className="font-display text-white text-[2.6rem] sm:text-6xl lg:text-[3.6rem] font-semibold leading-[1.06] tracking-tight">
             Fresh purity,
             <br />
             straight from
             <br />
             <span style={{ color: "var(--color-ghee-light)" }}>our farmers' doorstep.</span>
           </h1>
-          <p className="mt-6 text-white/75 text-base sm:text-lg max-w-md leading-relaxed">
+          )}
+          {homepage?.heroSubtitle?.trim() ? (
+            <p className="mt-6 text-white/75 text-base sm:text-lg max-w-md leading-relaxed">{homepage.heroSubtitle}</p>
+          ) : (
+            <p className="mt-6 text-white/75 text-base sm:text-lg max-w-md leading-relaxed">
             For over two decades, Navjeevan Dairy Farm has carried milk from{" "}
             {stats[0].value.replace("+", "")}+ trusted farmers in the Kolhapur region to
             thousands of family tables across Maharashtra.
           </p>
+          )}
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               to="/products"

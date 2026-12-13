@@ -1,11 +1,11 @@
 Where to get each value
 1. SMTP_HOST=smtp.hostinger.com
-Fixed value, don't change this — it's Hostinger's standard SMTP server address for all domains hosted there.
+Fixed value, don't change this   it's Hostinger's standard SMTP server address for all domains hosted there.
 
 2. SMTP_PORT=465
 Fixed value too. Hostinger supports:
 465 (SSL) ✅ recommended, matches your secure: true code
-587 (TLS) — alternative if 465 gets blocked by your host
+587 (TLS)   alternative if 465 gets blocked by your host
 
 
 
@@ -21,7 +21,7 @@ Click Create
 That email address is your SMTP_USER.
 4. SMTP_PASS=your_email_password
 The password you just set in step above when creating that email account
-⚠️ Not your Hostinger hPanel login password — it's the specific email account's password
+⚠️ Not your Hostinger hPanel login password   it's the specific email account's password
 
 5. ADMIN_EMAIL=info@yourdomain.com
 Usually the same email as SMTP_USER, since you're sending the notification to yourself

@@ -1,9 +1,11 @@
 import { Target, Compass, CheckCircle2, Award } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
+import { useSiteContent } from "../data/useSiteContent";
 import { site, missionPoints, journeyMilestones } from "../data/content";
 import FounderImg from "../data/founder.jpeg";
 
 export default function About() {
+  const { about } = useSiteContent();
   return (
     <>
       {/* Page header */}
@@ -24,6 +26,10 @@ export default function About() {
         <div>
           <SectionHeading align="left" eyebrow="Our Introduction" title="Rooted in Kolhapur, trusted across Maharashtra" />
           <div className="mt-6 space-y-4 text-ink-soft leading-relaxed">
+            {about?.text?.trim() ? (
+              about.text.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)
+            ) : (
+              <>
             <p>
               <strong className="text-[var(--color-royal)]">{site.name}</strong> is one of the
               trusted and well-recognised dairy brands in the Kolhapur region, committed to
@@ -36,7 +42,7 @@ export default function About() {
             <p>
               Inspired by the principles of Operation Flood, Navjeevan Dairy Farm has steadily
               grown into a modern dairy enterprise by combining traditional values with advanced
-              dairy processing technology — achieving milestones across milk procurement, farmer
+              dairy processing technology   achieving milestones across milk procurement, farmer
               development, animal healthcare, breeding support, processing, and distribution.
             </p>
             <p>
@@ -44,6 +50,8 @@ export default function About() {
               <strong>{site.capacity}</strong> at <strong>{site.location}</strong>, equipped with
               modern infrastructure and stringent quality control systems.
             </p>
+          </>
+            )}
           </div>
         </div>
 

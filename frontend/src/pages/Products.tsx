@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import SectionHeading from "../components/SectionHeading";
 import ProductCard from "../components/ProductCard";
-import { products, productFilters, type ProductCategory } from "../data/content";
+import { productFilters, type ProductCategory } from "../data/content";
+import { useProducts } from "../data/useProducts";
 
 type FilterValue = "All Products" | ProductCategory;
 
 export default function Products() {
+  const products = useProducts();
   const [searchParams] = useSearchParams();
   const [active, setActive] = useState<FilterValue>("All Products");
 
@@ -20,7 +22,7 @@ export default function Products() {
   const filtered = useMemo(() => {
     if (active === "All Products") return products;
     return products.filter((p) => p.category === active);
-  }, [active]);
+  }, [active, products]);
 
   return (
     <>
@@ -31,7 +33,7 @@ export default function Products() {
             Our Products
           </h1>
           <p className="text-white/75 mt-4 max-w-xl leading-relaxed">
-            Traditional dairy, made fresh every day — from milk and ghee to shrikhand and basundi.
+            Traditional dairy, made fresh every day   from milk and ghee to shrikhand and basundi.
           </p>
         </div>
       </section>
@@ -68,7 +70,7 @@ export default function Products() {
           </div>
         ) : (
           <div className="mt-16 text-center text-ink-soft">
-            No products in this category yet — check back soon.
+            No products in this category yet   check back soon.
           </div>
         )}
       </section>

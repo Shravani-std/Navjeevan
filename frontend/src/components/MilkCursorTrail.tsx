@@ -12,7 +12,7 @@ interface Droplet {
 /**
  * Fixed-position overlay that spawns small creamy "milk droplets" as the
  * pointer moves, which drip downward and fade out. Drop this once near the
- * top of a page (e.g. right after <Hero />) — it renders nothing visible
+ * top of a page (e.g. right after <Hero />)   it renders nothing visible
  * until the pointer moves.
  *
  * Respects prefers-reduced-motion by disabling itself entirely.

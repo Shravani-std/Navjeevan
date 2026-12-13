@@ -7,6 +7,7 @@ import CategoryCard from "../components/CategoryCard";
 import ReviewCard from "../components/ReviewCard";
 import MilkCursorTrail from "../components/MilkCursorTrail";
 import MilkWave from "../components/MilkWave";
+import Banners from "../components/Banners";
 import { reviews, journeySteps, certifications } from "../data/content";
 import { getIcon } from "../components/icons";
 
@@ -21,6 +22,9 @@ export default function Home() {
       {/* animated milk-wave spacer, replaces the old plain spacer */}
       <MilkWave />
 
+      {/* banners managed in the admin panel (hidden until one is added) */}
+      <Banners />
+
       {/* About overview */}
       <section className="max-w-7xl mx-auto px-6 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-2 gap-12 items-center">
         <div>
@@ -32,13 +36,13 @@ export default function Home() {
           />
           <p className="mt-5 text-ink-soft leading-relaxed">
             Founded by Mr. Deepak Vasantrav Koli and inspired by the principles of Operation
-            Flood, Navjeevan Dairy Farm has grown from a single vision — supporting local dairy
-            farmers — into a modern enterprise spanning milk procurement, farmer development,
+            Flood, Navjeevan Dairy Farm has grown from a single vision   supporting local dairy
+            farmers   into a modern enterprise spanning milk procurement, farmer development,
             animal healthcare, and distribution across Maharashtra.
           </p>
           <p className="mt-4 text-ink-soft leading-relaxed">
             Every drop is processed at our state-of-the-art plant in Takwade, Taluka Shirol,
-            under strict hygiene and quality control — because purity isn't a claim we make,
+            under strict hygiene and quality control   because purity isn't a claim we make,
             it's a standard we maintain daily.
           </p>
           <Link
@@ -161,7 +165,7 @@ export default function Home() {
             eyebrow="The Navjeevan Experience"
             eyebrowMr="नवजीवन अनुभव"
             title="What 23 years of trust looks like, in numbers and in stories"
-            subtitle="From the farmer at the collection centre to the family at the breakfast table — every link in our chain is built on consistency."
+            subtitle="From the farmer at the collection centre to the family at the breakfast table   every link in our chain is built on consistency."
           />
           <div className="mt-12 grid sm:grid-cols-3 gap-6">
             {[
