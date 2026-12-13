@@ -1,3 +1,4 @@
+import path from "path";
 import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -36,6 +37,16 @@ app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/user", userRoutes);
+
+// Serve the React build
+const frontendDist = path.join(__dirname, "../../frontend/dist");
+app.use(express.static(frontendDist));
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.method !== "GET" || req.path.startsWith("/api") || req.path.startsWith("/uploads")) {
+    return next();
+  }
+  res.sendFile(path.join(frontendDist, "index.html"));
+});
 
 // Central error handler (also catches multer upload errors)
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
