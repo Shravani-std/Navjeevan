@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon --watch src --exec ts-node src/index.ts",
-    "build": "tsc",
+    "build": "tsc && npm install --include=dev --prefix ../frontend && npm run build --prefix ../frontend",
     "start": "node dist/index.js",
     "seed:admin": "ts-node src/scripts/seedAdmin.ts"
   },
