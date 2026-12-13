@@ -39,7 +39,7 @@ app.use("/api/public", publicRoutes);
 app.use("/api/user", userRoutes);
 
 // Serve the React build
-const frontendDist = path.join(__dirname, "../../frontend/dist");
+const frontendDist = path.join(__dirname, "public");
 app.use(express.static(frontendDist));
 app.use((req: Request, res: Response, next: NextFunction) => {
   if (req.method !== "GET" || req.path.startsWith("/api") || req.path.startsWith("/uploads")) {
