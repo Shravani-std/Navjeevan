@@ -44,14 +44,14 @@ export const site = {
   founder: "Mr. Deepak Vasantrav Koli",
   capacity: "30,000 litres / day",
   location: "Takwade, Taluka Shirol",
-  phone: "+91 96570 28880",
+  phone: "+91 9185077272",
   email: "support@navjeevandairyfarm.com",
   address: [
-    "Takwade Ichalkaranji–Sangli Naka Road,",
-    "Takwade, Taluka Shirol,",
-    "Maharashtra – 416121",
+   "10000 sankalan ",
+"Farmers 1000 ",
+"Products 25 year of trust ky 1975 pasun pudh tak ",
   ],
-  mapsUrl: "https://maps.app.goo.gl/aRYLtRmBZTT49Jow7",
+  mapsUrl: "https://maps.app.goo.gl/oQS7E9PZ2po5CXis7?g_st=aw",
 };
 
 export const stats = [
