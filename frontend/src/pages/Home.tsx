@@ -30,7 +30,7 @@ export default function Home() {
         <div>
           <SectionHeading
             align="left"
-            eyebrow="Since 2002"
+            eyebrow="Since 1975"
             eyebrowMr="आमच्याबद्दल"
             title="A dairy built on the trust of farmers, not just consumers."
           />
@@ -57,7 +57,7 @@ export default function Home() {
 
         <div className="grid sm:grid-cols-2 gap-5">
           {[
-            { icon: Users, title: "Farmer-first", text: "50,000+ farmers empowered with fair procurement and steady income." },
+            { icon: Users, title: "Farmer-first", text: "1000+ farmers empowered with fair procurement and steady income." },
             { icon: ShieldCheck, title: "Lab-tested", text: "Every batch verified at every stage, from collection to packaging." },
             { icon: Leaf, title: "Traditional roots", text: "Recipes for ghee, shrikhand and basundi rooted in Maharashtrian tradition." },
           ].map((item) => (

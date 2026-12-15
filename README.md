@@ -2,7 +2,7 @@
 
 A multi-page React + TypeScript website for **Navjeevan Dairy Farm**, built with Vite,
 Tailwind CSS v4, and React Router. Designed around the client wireframe spec and real
-company content (founded 2002, Takwade plant, 50,000+ farmer network).
+company content (founded 2002, Takwade plant, 1000+ farmer network).
 
 ## Pages included now
 

@@ -67,7 +67,7 @@ export default function About() {
             { label: "Founder", value: site.founder },
             { label: "Plant capacity", value: site.capacity },
             { label: "Plant location", value: site.location },
-            { label: "Farmer network", value: "50,000+ farmers" },
+            { label: "Farmer network", value: "1000+ farmers" },
             { label: "Product range", value: "Milk, Ghee, Paneer, Curd, Buttermilk, Shrikhand, Basundi" },
           ].map((row) => (
             <div key={row.label} className="flex justify-between gap-4 border-b border-royal/10 pb-3 last:border-0 last:pb-0">

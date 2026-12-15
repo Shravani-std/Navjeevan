@@ -47,18 +47,18 @@ export const site = {
   phone: "+91 9185077272",
   email: "support@navjeevandairyfarm.com",
   address: [
-   "10000 sankalan ",
-"Farmers 1000 ",
-"Products 25 year of trust ky 1975 pasun pudh tak ",
+   "Takwade Ichalkaranji-Sangli Naka Rd",
+    "Takavade",
+    "Maharashtra 416121"
   ],
   mapsUrl: "https://maps.app.goo.gl/oQS7E9PZ2po5CXis7?g_st=aw",
 };
 
 export const stats = [
-  { value: "50,000+", label: "Farmers connected", labelMr: "संबद्ध शेतकरी" },
-  { value: "2,00,000+ L", label: "Collected daily", labelMr: "दररोज संकलन" },
-  { value: "15+", label: "Products crafted", labelMr: "उत्पादने" },
-  { value: "24+", label: "Years of trust", labelMr: "वर्षांचा विश्वास" },
+  { value: "1000+", label: "Farmers connected", labelMr: "संबद्ध शेतकरी" },
+  { value: "1000+ L", label: "Collected daily", labelMr: "दररोज संकलन" },
+  { value: "25+", label: "Products crafted", labelMr: "उत्पादने" },
+  { value: "51+", label: "Years of trust", labelMr: "वर्षांचा विश्वास" },
 ];
 
 export const products: Product[] = [
